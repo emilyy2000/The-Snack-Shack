@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff5a36">
+  <title>The Snack Shack — Fast snacks at lunch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#menu" aria-label="The Snack Shack home">
+      <span class="brand-mark">S</span>
+      <span>The Snack Shack</span>
+    </a>
+    <div class="header-actions">
+      <span class="open-pill"><span></span> Open at lunch</span>
+      <button class="basket-button" id="basketButton" type="button" aria-expanded="false" aria-controls="basketDrawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L20.6 8H6.1M10 20h.01M17 20h.01"/></svg>
+        <span>Basket</span>
+        <span class="basket-count" id="basketCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <h1 id="heroTitle">The Snack<br><em>Shack.</em></h1>
+        <p class="hero-tagline">Snack fast. Lunch happy.</p>
+        <p class="hero-description">Pick your favourites now, then collect them ready-packed at lunch.</p>
+        <a class="primary-link" href="#menu">See today’s snacks <span>↓</span></a>
+      </div>
+      <div class="deal-card">
+        <div class="deal-top"><span>DEAL OF THE DAY</span><span>Save 70p</span></div>
+        <div class="deal-visual" aria-hidden="true"><span>🥪</span><b>+</b><span>🧃</span></div>
+        <div>
+          <h2>Lunch Break Combo</h2>
+          <p>Cheese toastie + any juice</p>
+        </div>
+        <div class="deal-price"><strong>£3.50</strong><s>£4.20</s></div>
+        <button class="deal-button" type="button" data-add="combo">Add deal to basket</button>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu" aria-labelledby="menuTitle">
+      <div class="section-heading">
+        <div><span class="eyebrow">Fresh for today</span><h2 id="menuTitle">What’s on the menu</h2></div>
+        <div class="filters" role="group" aria-label="Filter snacks">
+          <button class="filter active" type="button" data-filter="all">All snacks</button>
+          <button class="filter" type="button" data-filter="savoury">Savoury</button>
+          <button class="filter" type="button" data-filter="sweet">Sweet</button>
+          <button class="filter" type="button" data-filter="drinks">Drinks</button>
+        </div>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section class="how-it-works" aria-label="How collection works">
+      <div><span>1</span><p><strong>Choose</strong><br>Pick your snacks</p></div>
+      <i></i><div><span>2</span><p><strong>Pay</strong><br>Quick, secure checkout</p></div>
+      <i></i><div><span>3</span><p><strong>Collect</strong><br>At the canteen hatch</p></div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="basket-drawer" id="basketDrawer" aria-labelledby="basketTitle" aria-hidden="true">
+    <div class="drawer-header"><div><span class="eyebrow">Your order</span><h2 id="basketTitle">Basket <span id="drawerCount">(0)</span></h2></div><button class="icon-button" id="closeBasket" type="button" aria-label="Close basket">×</button></div>
+    <div class="basket-items" id="basketItems"></div>
+    <div class="basket-footer" id="basketFooter">
+      <div class="total-row"><span>Total</span><strong id="basketTotal">£0.00</strong></div>
+      <p>No hidden fees. That’s your final total.</p>
+      <button class="checkout-button" id="checkoutButton" type="button">Go to checkout <span>→</span></button>
+    </div>
+  </aside>
+
+  <section class="checkout-page" id="checkoutPage" aria-hidden="true">
+    <div class="checkout-shell">
+      <button class="back-button" id="backToMenu" type="button">← Back to menu</button>
+      <div id="checkoutFormView">
+        <div class="checkout-heading"><span class="eyebrow">Nearly snack time</span><h2>Checkout</h2><p>Enter your details, then we’ll get your order ready.</p></div>
+        <div class="checkout-grid">
+          <form class="payment-card" id="paymentForm">
+            <h3>Your details</h3>
+            <label>First name<input id="customerName" name="name" autocomplete="given-name" required placeholder="e.g. Sam"></label>
+            <label>Form / class<input id="customerClass" name="class" required placeholder="e.g. 8B"></label>
+            <h3>Payment</h3>
+            <div class="payment-tabs"><button type="button" class="active">Card</button><button type="button" id="cashButton">Pay at collection</button></div>
+            <div id="cardFields">
+              <label>Card number<input name="card" inputmode="numeric" autocomplete="cc-number" required maxlength="19" placeholder="1234 5678 9012 3456"></label>
+              <div class="split-fields"><label>Expiry<input name="expiry" inputmode="numeric" required maxlength="5" placeholder="MM/YY"></label><label>CVC<input name="cvc" inputmode="numeric" required maxlength="3" placeholder="123"></label></div>
+            </div>
+            <button class="pay-button" type="submit">Pay <span id="payAmount">£0.00</span></button>
+            <p class="demo-note">Demo checkout — no real payment is taken.</p>
+          </form>
+          <div class="order-summary"><h3>Order summary</h3><div id="summaryItems"></div><div class="summary-total"><span>Total</span><strong id="summaryTotal">£0.00</strong></div><div class="collection-preview"><span>📍</span><p><strong>Collect today</strong><br>Canteen hatch · 12:35–12:50</p></div></div>
+        </div>
+      </div>
+      <div class="confirmation" id="confirmation" hidden>
+        <div class="success-mark">✓</div><span class="eyebrow">Order confirmed</span><h2>Your snacks are on their way!</h2><p class="confirmation-copy">Thanks, <span id="confirmedName"></span>. Show this screen when you collect.</p>
+        <div class="pickup-card"><div><span>WHEN</span><strong>Today, 12:35–12:50</strong></div><div><span>WHERE</span><strong>Canteen collection hatch</strong></div><div><span>ORDER</span><strong id="orderNumber">#SS-0000</strong></div></div>
+        <button class="primary-link new-order" id="newOrder" type="button">Done — back to menu</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Added to your basket</div>
+  <footer><a class="brand" href="#menu"><span class="brand-mark">S</span><span>The Snack Shack</span></a><p>Fast snacks. Fair prices. Happy lunch.</p><small>Open school days · 12:35–12:50</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
